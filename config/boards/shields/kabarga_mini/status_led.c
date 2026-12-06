@@ -14,6 +14,7 @@
 
 #include <zmk/activity.h>
 #include <zmk/battery.h>
+#include <zmk/check_battery.h>
 #include <zmk/ble.h>
 #include <zmk/endpoints.h>
 #include <zmk/event_manager.h>
@@ -210,7 +211,7 @@ void battery_animation_handler(struct k_work *work) {
 }
 K_WORK_DELAYABLE_DEFINE(battery_animation_work, battery_animation_handler);
 
-static int initialize_leds(const struct device *dev) {
+static int initialize_leds(void) {
     turn_off_all_leds();
     k_work_queue_init(&animation_work_q);
 
@@ -271,10 +272,10 @@ K_WORK_DELAYABLE_DEFINE(usb_conn_work, usb_connection_handler);
 ZMK_LISTENER(usb_conn_state_listener, usb_connection_listener)
 ZMK_SUBSCRIPTION(usb_conn_state_listener, zmk_usb_conn_state_changed);
 
-void show_battery() {
+void show_battery(void) {
     k_work_schedule_for_queue(&animation_work_q, &battery_animation_work, K_NO_WAIT);
 }
 
-void hide_battery() {
+void hide_battery(void) {
     // Optionally implement to turn off LEDs or any other behavior if needed
 }

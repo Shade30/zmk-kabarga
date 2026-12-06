@@ -1,11 +1,11 @@
 manifest:
-  remotes:    
-    - name: aroum
-      url-base: https://github.com/aroum
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
   projects:
     - name: zmk
-      remote: aroum
-      revision: main
+      remote: zmkfirmware
+      revision: v0.3
       import: app/west.yml
   self:
     path: config
