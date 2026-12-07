@@ -1,0 +1,5 @@
+description: Shows the battery level on the status LEDs while the key is held
+
+compatible: "zmk,behavior-check-battery"
+
+include: zero_param.yaml
